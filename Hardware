@@ -1,0 +1,28 @@
+public abstract class Hardware {
+private int id;
+private String brand;
+private int spec;
+private String type;
+public Hardware(int id, String brand, int spec, String type) {
+this.id = id;
+this.brand = brand;
+this.spec = spec;
+this.type = type;
+}
+// Getters
+public int getId() { return id; }
+public String getBrand() { return brand; }
+public int getSpec() { return spec; }
+public String getType() { return type; }
+// Abstract method for contextual interpretation
+public abstract String getInterpretedSpec();
+// Common display method
+public String getMasterlistEntry() {
+return String.format("ID: %d | Brand: %s | Spec: %s | Type: %s",
+id, brand, getInterpretedSpec(), type);
+}
+@Override
+public String toString() {
+return getMasterlistEntry();
+}
+}
