@@ -1,0 +1,49 @@
+import java.util.List;
+public class HardwareMain {
+public static void main(String[] args) {
+// Data Retrieval via Repository
+HardwareRepository repository = new HardwareRepository();
+List<Hardware> inventory = repository.fetchAllHardware();
+// Print Hardware Masterlist
+System.out.println("========================================");
+System.out.println(" HARDWARE MASTERLIST");
+System.out.println("========================================");
+for (Hardware h : inventory) {
+System.out.println(h);
+}
+// Print Laptop and Phone Inventory
+System.out.println("\n========================================");
+System.out.println(" LAPTOP AND PHONE INVENTORY");
+System.out.println("========================================");
+int laptopCount = 0;
+int phoneCount = 0;
+for (Hardware h : inventory) {
+if (h instanceof Laptop) {
+laptopCount++;
+System.out.println("Laptop: " + h.getBrand() + " - " + h.getInterpretedSpec());
+} else if (h instanceof Phone) {
+phoneCount++;
+System.out.println("Phone: " + h.getBrand() + " - " + h.getInterpretedSpec());
+}
+}
+System.out.println("\nTotal Laptops: " + laptopCount);
+System.out.println("Total Phones: " + phoneCount);
+// Polymorphic Audit - Single loop with instanceof
+System.out.println("\n========================================");
+System.out.println(" POLYMORPHIC AUDIT");
+System.out.println("========================================"); int count50MP = 0;
+// Single loop as required
+for (Hardware h : inventory) {
+if (h instanceof Laptop) {
+if (h.getSpec() == 16) count16GB++;
+if (h.getSpec() == 32) count32GB++;
+} else if (h instanceof Phone) {
+if (h.getSpec() == 50) count50MP++;
+}
+}
+System.out.println("Total number of 16GB Laptops: " + count16GB);
+System.out.println("Total number of 32GB Laptops: " + count32GB);
+System.out.println("Total number of 50MP Phones: " + count50MP);
+System.out.println("\n========================================");
+}
+}
